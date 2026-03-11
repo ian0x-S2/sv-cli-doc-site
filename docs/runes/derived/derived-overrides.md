@@ -1,15 +1,21 @@
 # Overriding Derived Values
 
-Derived values normally update from their dependencies.
+## summary
+Derived values can be temporarily overridden via reassignment, useful for optimistic UI updates.
 
-They can be temporarily overridden via reassignment.
+## rules
+- reassignment overrides the derived value temporarily
+- if the source updates, the derived value recomputes and the override is lost
 
-Example:
-
+## examples
+```js
 let likes = $derived(post.likes)
 
-likes += 1
+likes += 1 // optimistic override
+```
 
-Useful for optimistic UI.
+## use-cases
+- optimistic UI
 
-If the source updates later, the derived value will recompute.
+## related
+- derived.md

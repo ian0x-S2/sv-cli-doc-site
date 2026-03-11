@@ -1,18 +1,21 @@
 # Update Propagation
 
-Svelte uses push-pull reactivity.
+## summary
+Svelte uses push-pull reactivity. State changes push notifications to dependents, but derived values only recompute when read.
 
-Push:
-state changes notify dependents.
+## rules
+- state changes notify dependents (push)
+- derived values recompute lazily when accessed (pull)
+- if the result is identical, downstream updates are skipped
 
-Pull:
-derived values recompute only when read.
-
-Example:
-
+## examples
+```js
 let count = $state(0)
 let large = $derived(count > 10)
+```
 
 `large` recalculates only when accessed.
 
-If the derived value remains identical, downstream updates are skipped.
+## related
+- derived.md
+- derived-dependencies.md

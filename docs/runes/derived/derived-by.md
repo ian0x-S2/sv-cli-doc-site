@@ -1,19 +1,25 @@
 # $derived.by
 
-Used for complex derived computations.
+## summary
+Used for complex derived computations that do not fit in a single expression.
 
-Equivalent to `$derived(() => expression)` but allows multi-line logic.
+## rules
+- equivalent to $derived(() => expression)
+- allows multi-line logic
+- must return a value
 
-Example:
-
-let numbers = $state([1,2,3])
+## examples
+```js
+let numbers = $state([1, 2, 3])
 
 let total = $derived.by(() => {
- let sum = 0
- for (const n of numbers) {
-  sum += n
- }
- return sum
+  let sum = 0
+  for (const n of numbers) {
+    sum += n
+  }
+  return sum
 })
+```
 
-Use `$derived.by` when the computation does not fit in a simple expression.
+## related
+- derived.md

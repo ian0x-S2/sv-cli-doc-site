@@ -1,15 +1,21 @@
 # Derived Destructuring
 
-Destructuring a `$derived` result creates reactive variables.
+## summary
+Destructuring a $derived result creates individual reactive variables.
 
-Example:
+## rules
+- each destructured variable is independently reactive
+- equivalent to declaring each as its own $derived
 
+## examples
+```js
 let { a, b } = $derived(getValues())
 
-Equivalent to:
-
+// equivalent to:
 let values = $derived(getValues())
 let a = $derived(values.a)
 let b = $derived(values.b)
+```
 
-Each destructured variable remains reactive.
+## related
+- derived.md
