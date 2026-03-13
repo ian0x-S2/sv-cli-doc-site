@@ -1,8 +1,10 @@
-## Svelte documentation Source
+# AGENTS.md
 
-Project documentation is stored in `/docs`.
+## Svelte Documentation
 
-Docs are split into small Markdown files organized by topic.
+Project documentation is stored locally in `/docs`.
+
+Docs are organized into small Markdown files by concept.
 
 Example:
 
@@ -12,12 +14,60 @@ state.md
 state-raw.md
 state-snapshot.md
 
-Each file represents a single concept.
+Each file describes **one concept**.
 
-## Priority
+---
 
-When answering questions prefer:
+## When to Consult Docs
 
-1. `/docs`
-2. project code
-3. general knowledge
+Use the documentation if:
+
+- framework behavior is uncertain
+- Svelte/SvelteKit API usage must be verified
+- implementation rules are unclear
+
+---
+
+## How to Search Docs
+
+Use fast Unix search tools.
+
+Find relevant files:
+
+```
+rg <keyword> docs/
+```
+
+Example:
+
+```
+rg "state snapshot" docs/
+```
+
+List topic folders:
+
+```
+ls docs/
+```
+
+Read a file:
+
+```
+cat docs/<path-to-file>.md
+```
+
+Load **only the relevant files**.
+
+---
+
+## Doc Structure
+
+Files may include:
+
+- summary
+- rules
+- examples
+- pitfalls
+- related
+
+Prefer `summary` and `rules` for core behavior.
