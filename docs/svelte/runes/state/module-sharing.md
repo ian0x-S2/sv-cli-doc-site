@@ -1,9 +1,11 @@
 # Sharing State Across Modules
 
 ## summary
+
 Reactive state declared with `$state` can only be exported safely if it is not reassigned directly.
 
 ## rules
+
 - directly exported state cannot be reassigned
 - objects can be exported if only their properties mutate
 - alternative pattern is exporting getter functions
@@ -35,4 +37,5 @@ export function increment() {
 ```
 
 ## related
+
 - state.md

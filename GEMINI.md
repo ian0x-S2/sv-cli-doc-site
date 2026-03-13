@@ -58,6 +58,13 @@ Agents: visible links to **raw Markdown**.
 
 ## Visual Style
 
+### Aesthetic
+
+- **Clean & Futuristic:** High-precision borders, subtle glassmorphism (`backdrop-blur`), and generous whitespace.
+- **Retro-Tech:** Subtle dot/linear grids, monospace labels (`font-mono`), and uppercase tracking for metadata.
+- **Dynamic:** Smooth transitions, hover-triggered reveal animations, and subtle pulse indicators.
+- **Theme:** Full Dark/Light mode support with high-contrast, professional palette.
+
 ### Base
 
 - Minimal

@@ -1,9 +1,11 @@
 # Advanced Layouts
 
 ## summary
+
 Route groups (group) share layouts without affecting URLs. +page@segment and +layout@segment break out of the default layout hierarchy.
 
 ## rules
+
 - (group) directories do not affect URL pathnames
 - use groups to apply different layouts to different sections of the app
 - +page@.svelte resets to root layout
@@ -13,7 +15,9 @@ Route groups (group) share layouts without affecting URLs. +page@segment and +la
 - alternatives to groups: reusable load functions and Svelte component composition
 
 ## examples
+
 Route groups:
+
 ```
 src/routes/
   (app)/
@@ -28,35 +32,42 @@ src/routes/
 ```
 
 Breaking out of layout:
+
 ```
 src/routes/(app)/item/[id]/embed/+page@(app).svelte
 ```
+
 Inherits from (app)/+layout.svelte, skipping item and [id] layouts.
 
 Layout breaking out:
+
 ```
 src/routes/(app)/item/+layout@.svelte
 ```
+
 Skips (app)/+layout.svelte, inherits directly from root.
 
 Reusable layout without groups:
+
 ```svelte
 <!-- +layout@.svelte -->
 <script lang="ts">
-  import ReusableLayout from '$lib/ReusableLayout.svelte'
-  import type { LayoutProps } from './$types'
+	import ReusableLayout from '$lib/ReusableLayout.svelte';
+	import type { LayoutProps } from './$types';
 
-  let { data, children }: LayoutProps = $props()
+	let { data, children }: LayoutProps = $props();
 </script>
 
 <ReusableLayout {data}>
-  {@render children()}
+	{@render children()}
 </ReusableLayout>
 ```
 
 ## pitfalls
+
 - deeply nested groups can become hard to reason about — prefer composition for simple cases
 
 ## related
+
 - routing-advanced.md
 - routing-layout.md
