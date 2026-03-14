@@ -39,23 +39,23 @@
 
 <div class="w-full max-w-4xl mx-auto py-6 px-4 md:px-6 lg:py-8" in:fade={{ duration: 200 }}>
 	<!-- Breadcrumbs - Micro Style -->
-	<nav class="flex items-center gap-1 text-[9px] font-mono tracking-tight text-muted-foreground/60 mb-6 overflow-x-auto whitespace-nowrap uppercase">
+	<nav class="flex items-center gap-1 text-[9px] font-mono tracking-tight text-muted-foreground mb-6 overflow-x-auto whitespace-nowrap uppercase">
 		<a 
 			href="/docs" 
-			class="flex items-center gap-1 hover:text-primary transition-colors font-semibold"
+			class="flex items-center gap-1 hover:text-svelte transition-colors font-bold text-muted-foreground/80"
 		>
 			<Home class="size-2.5" />
 			<span>Root</span>
 		</a>
 		
 		{#each breadcrumbs as crumb}
-			<ChevronRight class="size-2.5 text-muted-foreground/30 flex-shrink-0" />
+			<ChevronRight class="size-2.5 text-muted-foreground/40 flex-shrink-0" />
 			{#if crumb.isLast}
-				<span class="font-bold text-foreground/80">{crumb.label}</span>
+				<span class="font-bold text-svelte">{crumb.label}</span>
 			{:else}
 				<a 
 					href={crumb.href} 
-					class="hover:text-primary transition-colors"
+					class="hover:text-svelte transition-colors text-muted-foreground/80"
 				>
 					{crumb.label}
 				</a>
@@ -110,16 +110,17 @@
 	<!-- Content - Refined Prose -->
 	<article class="prose prose-sm prose-zinc dark:prose-invert max-w-none 
 		prose-headings:scroll-m-20 prose-headings:font-bold prose-headings:tracking-tight prose-headings:font-mono prose-headings:uppercase
-		prose-h2:text-lg prose-h2:mt-8 prose-h2:pb-1 prose-h2:border-b prose-h2:border-border/10
+		prose-headings:text-foreground
+		prose-h2:text-lg prose-h2:mt-8 prose-h2:pb-1 prose-h2:border-b prose-h2:border-border/20
 		prose-h3:text-sm prose-h3:mt-6
-		prose-p:leading-relaxed prose-p:mb-4 prose-p:text-muted-foreground/90
+		prose-p:leading-relaxed prose-p:mb-4 prose-p:text-foreground/90
 		prose-ul:my-4 prose-ul:list-disc prose-ul:pl-5
-		prose-li:my-1
-		prose-a:text-primary/80 prose-a:font-semibold prose-a:no-underline hover:prose-a:text-primary prose-a:underline prose-a:decoration-primary/20 prose-a:underline-offset-4
-		prose-blockquote:border-l-2 prose-blockquote:border-primary/30 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-muted-foreground/70
-		prose-hr:border-border/10
-		prose-code:bg-muted/30 prose-code:px-1 prose-code:py-0.5 prose-code:rounded-none prose-code:font-mono prose-code:text-[11px] prose-code:before:content-none prose-code:after:content-none
-		prose-pre:bg-muted/20 prose-pre:border prose-pre:border-border/10 prose-pre:rounded-none prose-pre:p-4
+		prose-li:my-1 prose-li:text-foreground/90
+		prose-a:text-svelte prose-a:font-semibold prose-a:no-underline hover:prose-a:text-svelte/80 prose-a:underline prose-a:decoration-svelte/30 prose-a:underline-offset-4
+		prose-blockquote:border-l-2 prose-blockquote:border-svelte/40 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-muted-foreground
+		prose-hr:border-border/20
+		prose-code:bg-muted/40 prose-code:text-foreground prose-code:px-1 prose-code:py-0.5 prose-code:rounded-none prose-code:font-mono prose-code:text-[11px] prose-code:before:content-none prose-code:after:content-none
+		prose-pre:bg-muted/20 prose-pre:border prose-pre:border-border/20 prose-pre:rounded-none prose-pre:p-4
 	">
 		<data.component />
 	</article>
