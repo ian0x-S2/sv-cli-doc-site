@@ -1,4 +1,4 @@
-# {#await}
+# `{#await}`
 
 ## summary
 
@@ -7,11 +7,11 @@ Branches on the three states of a Promise — pending, fulfilled, and rejected. 
 ## rules
 
 - pending block renders while the promise is unresolved
-- {:then} block renders on fulfillment
-- {:catch} block renders on rejection
+- `{:then}` block renders on fulfillment
+- `{:catch}` block renders on rejection
 - catch block can be omitted if rejection needs no UI
 - pending block can be omitted if pending state needs no UI
-- if expression is not a Promise, only {:then} renders
+- if expression is not a Promise, only `{:then}` renders
 - during SSR only the pending block renders
 
 ## examples

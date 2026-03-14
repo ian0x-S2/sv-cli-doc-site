@@ -5,6 +5,13 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit()],
 	ssr: {
-		noExternal: ['@lucide/svelte']
+		noExternal: ['@lucide/svelte', 'bits-ui']
+	},
+	server: {
+		fs: {
+			// Allow serving files from the project root's docs directory
+			// which is outside the src/ directory but symlinked into it.
+			allow: ['docs', '.']
+		}
 	}
 });

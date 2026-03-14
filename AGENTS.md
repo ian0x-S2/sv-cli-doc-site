@@ -26,33 +26,31 @@ Small, modular files: each file represents a single concept.
 
 Unix philosophy: simple files, predictable structure, easy to search.
 
-# UI / UX Direction — Documentation Site
+# UI / UX Direction — Micro Design System
 
 ## Design Principles
 
 ### Content First
 
-Documentation is the primary focus.
+Documentation is the primary focus. The layout is skeletal, serving only to frame the content without visual noise.
 
-The layout should disappear behind the content.
+### Micro-Scale Precision
 
-### Fast Navigation
+- **Typography:** Smaller base scales (labels at 9px-11px).
+- **Density:** High information density with minimal whitespace padding.
+- **Monospace Priority:** Use `font-mono` for all functional elements, metadata, and navigation.
 
-- Fast search
-- Predictable sidebar
-- Clear concept structure
+### Human + Agent Protocol
 
-### Human + Agent Friendly
-
-Humans: clean and readable interface.
-
-Agents: visible links to **raw Markdown**.
+- Humans: Ultra-minimalist interface with clear hierarchy.
+- Agents: Explicit "Protocol" labels and direct links to **Raw Markdown**.
 
 ### Unix Philosophy
 
 - simple
 - modular
 - minimal visual noise
+- functional beauty
 
 ---
 
@@ -60,25 +58,27 @@ Agents: visible links to **raw Markdown**.
 
 ### Aesthetic
 
-- **Clean & Futuristic:** High-precision borders, subtle glassmorphism (`backdrop-blur`), and generous whitespace.
-- **Retro-Tech:** Subtle dot/linear grids, monospace labels (`font-mono`), and uppercase tracking for metadata.
-- **Dynamic:** Smooth transitions, hover-triggered reveal animations, and subtle pulse indicators.
-- **Theme:** Full Dark/Light mode support with high-contrast, professional palette.
+- **Technical Minimalism:** High-precision borders (0.5px - 1px) with low opacity (10-20%).
+- **Micro-UI:** Compact buttons, small icons (size-3 to size-4), and tight grid layouts.
+- **Data-Rich:** Metadata formatted as system strings (e.g., `Status: Production`, `Est_Read_5M`).
+- **Subtle Glass:** Minimal use of `backdrop-blur` on headers and floating elements.
+- **Theme:** High-contrast Dark/Light mode with a focus on neutral tones and a single primary accent.
 
 ### Base
 
-- Minimal
+- Precision-engineered
 - Technical
-- Professional
+- Anti-decorative
 
 ---
 
 ## Visual References
 
-- Vercel docs
-- Linear design language
-- Raycast docs
-- shadcn/ui site
+- Vercel (Technical parts)
+- Linear (Compact mode)
+- Raycast (Overlay/Search UI)
+- shadcn/ui (Skeletal structure)
+- Terminal/CLI interfaces
 
 ---
 

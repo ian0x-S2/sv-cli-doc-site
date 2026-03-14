@@ -10,7 +10,7 @@ SvelteKit reuses layout and page components during navigation instead of destroy
 - plain variables computed from props become stale after navigation
 - use $derived for values that depend on props
 - use afterNavigate / beforeNavigate for logic that must rerun on navigation
-- use {#key page.url.pathname} to force a component to fully remount on navigation
+- use `{#key page.url.pathname}` to force a component to fully remount on navigation
 
 ## examples
 

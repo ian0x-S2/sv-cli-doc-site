@@ -2,7 +2,7 @@
 
 ## summary
 
-+page.server.js can export actions to handle POST requests from <form> elements. Works without JavaScript and can be progressively enhanced with use:enhance.
++page.server.js can export actions to handle POST requests from `<form>` elements. Works without JavaScript and can be progressively enhanced with `use:enhance`.
 
 ## rules
 

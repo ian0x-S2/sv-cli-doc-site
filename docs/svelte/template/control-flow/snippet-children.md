@@ -7,9 +7,9 @@ The children snippet is the implicit content passed to a component via its inner
 ## rules
 
 - any content inside component tags becomes the children snippet
-- children is accessed via destructuring from $props()
+- children is accessed via destructuring from `$props()`
 - children can be optional — check before rendering
-- render children with {@render children()}
+- render children with `{@render children()}`
 
 ## examples
 

@@ -1,4 +1,4 @@
-# {@render}
+# `{@render}`
 
 ## summary
 
@@ -9,7 +9,7 @@ Renders a snippet by calling it with optional arguments. Supports optional chain
 - expression can be an identifier or any JavaScript expression
 - arguments are passed directly in the call
 - use optional chaining (?.) when the snippet may be undefined
-- use {#if} with {:else} to render fallback content when snippet is absent
+- use `{#if}` with `{:else}` to render fallback content when snippet is absent
 
 ## examples
 

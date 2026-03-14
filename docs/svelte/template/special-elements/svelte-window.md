@@ -1,4 +1,4 @@
-# <svelte:window>
+# svelte:window
 
 ## summary
 

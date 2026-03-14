@@ -1,14 +1,25 @@
 <script lang="ts">
-	import { ArrowRight, BookOpen, Layers } from '@lucide/svelte';
+	import { ArrowRight, BookOpen, Layers, Zap } from '@lucide/svelte';
 
 	const categories = [
 		{
-			title: 'Svelte 5',
+			title: 'Runes & Logic',
+			icon: Zap,
+			topics: [
+				{ name: '$state', path: '/docs/svelte/runes/state/state' },
+				{ name: '$derived', path: '/docs/svelte/runes/derived/derived' },
+				{ name: '$effect', path: '/docs/svelte/runes/effects/effect' },
+				{ name: '$props', path: '/docs/svelte/runes/props/props' }
+			]
+		},
+		{
+			title: 'Runtime & Template',
 			icon: BookOpen,
 			topics: [
-				{ name: 'Runes', path: '/docs/svelte/runes/state' },
-				{ name: 'Runtime API', path: '/docs/svelte/runtime/component-api/mount' },
-				{ name: 'Template Syntax', path: '/docs/svelte/template/async/async' }
+				{ name: 'Control Flow', path: '/docs/svelte/template/control-flow/if' },
+				{ name: 'Snippets', path: '/docs/svelte/template/control-flow/snippet' },
+				{ name: 'Lifecycle', path: '/docs/svelte/runtime/lifecycle/on-mount' },
+				{ name: 'Component API', path: '/docs/svelte/runtime/component-api/mount' }
 			]
 		},
 		{
@@ -18,25 +29,25 @@
 				{ name: 'Routing', path: '/docs/sveltekit/routing/routing' },
 				{ name: 'Load Functions', path: '/docs/sveltekit/load/load' },
 				{ name: 'Form Actions', path: '/docs/sveltekit/forms/form-actions' },
-				{ name: 'State Management', path: '/docs/sveltekit/state-management/state-management' }
+				{ name: 'Remote Functions', path: '/docs/sveltekit/remote-functions/remote-functions' }
 			]
 		}
 	];
 </script>
 
-<section class="border-y border-border/50 bg-muted/5 py-32">
+<section class="border-y border-border/20 bg-muted/2 py-20">
 	<div class="container mx-auto px-4">
-		<div class="mb-20 text-center">
-			<span class="font-mono text-[10px] tracking-widest text-primary uppercase">Documentation</span>
-			<h2 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Quick Access</h2>
+		<div class="mb-12 flex items-center gap-4">
+			<span class="font-mono text-[9px] font-medium tracking-widest text-primary uppercase">02 / Documentation</span>
+			<div class="h-px flex-1 bg-border/40"></div>
 		</div>
 
-		<div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-24">
+		<div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 			{#each categories as category}
-				<div class="group">
-					<div class="mb-8 flex items-center gap-3">
-						<category.icon class="size-5 text-primary" />
-						<h3 class="font-mono text-sm font-bold tracking-tight uppercase">
+				<div class="group border border-border/40 bg-background/50 p-6">
+					<div class="mb-6 flex items-center gap-2">
+						<category.icon class="size-4 text-primary/70" />
+						<h3 class="font-mono text-[11px] font-bold tracking-tight uppercase">
 							{category.title}
 						</h3>
 					</div>
@@ -46,13 +57,13 @@
 							<li>
 								<a
 									href={topic.path}
-									class="group/link flex items-center justify-between border-b border-border/40 py-4 transition-colors hover:border-primary/50"
+									class="group/link flex items-center justify-between border-b border-border/10 py-3 transition-colors hover:border-primary/30"
 								>
-									<span class="text-lg font-medium text-muted-foreground transition-colors group-hover/link:text-foreground">
+									<span class="font-mono text-[10px] text-muted-foreground/80 transition-colors group-hover/link:text-foreground">
 										{topic.name}
 									</span>
 									<ArrowRight
-										class="size-4 -translate-x-2 opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100"
+										class="size-3 -translate-x-1 opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100"
 									/>
 								</a>
 							</li>

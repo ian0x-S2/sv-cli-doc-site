@@ -26,25 +26,25 @@
 	];
 </script>
 
-<section class="container mx-auto px-4 py-32">
-	<div class="mb-20 text-center">
-		<span class="font-mono text-[10px] tracking-widest text-primary uppercase">Core Principles</span>
-		<h2 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Engineered for Clarity</h2>
+<section class="container mx-auto px-4 py-20">
+	<div class="mb-12 flex items-center gap-4">
+		<span class="font-mono text-[9px] font-medium tracking-widest text-primary uppercase">01 / Core Principles</span>
+		<div class="h-px flex-1 bg-border/40"></div>
 	</div>
 
-	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+	<div class="grid grid-cols-1 gap-px bg-border/40 sm:grid-cols-2 lg:grid-cols-4">
 		{#each features as feature (feature.title)}
 			<Card.Root
-				class="rounded-none border border-border/40 bg-muted/10 transition-colors hover:border-primary/50 hover:bg-muted/30"
+				class="rounded-none border-none bg-background transition-colors hover:bg-muted/10 group"
 			>
-				<Card.Header class="p-8">
-					<div class="mb-6 inline-flex size-6 items-center justify-center text-primary">
-						<feature.icon class="size-4" />
+				<Card.Header class="p-6">
+					<div class="mb-4 inline-flex size-5 items-center justify-center text-primary/70 group-hover:text-primary">
+						<feature.icon class="size-3.5" />
 					</div>
-					<Card.Title class="font-mono text-sm font-medium tracking-tight uppercase"
+					<Card.Title class="font-mono text-[11px] font-bold tracking-tight uppercase"
 						>{feature.title}</Card.Title
 					>
-					<Card.Description class="pt-4 text-base leading-relaxed text-muted-foreground/80">
+					<Card.Description class="pt-3 text-xs leading-relaxed text-muted-foreground/70">
 						{feature.description}
 					</Card.Description>
 				</Card.Header>

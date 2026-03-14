@@ -6,7 +6,7 @@
 
 ## rules
 
-- must render children via {@render children()}
+- must render children via `{@render children()}`
 - +layout.js runs load on server and client
 - +layout.server.js runs load only on server
 - layout data is available to all child pages via the data prop

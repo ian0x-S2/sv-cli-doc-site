@@ -1,4 +1,4 @@
-# {#each}
+# `{#each}`
 
 ## summary
 
@@ -13,7 +13,7 @@ Iterates over arrays, array-like objects, or iterables (Map, Set). Supports inde
 - keys should be strings or numbers
 - supports destructuring and rest patterns in the item binding
 - omit the as clause to repeat a block n times without an item reference
-- {:else} renders when the list is empty
+- `{:else}` renders when the list is empty
 
 ## examples
 

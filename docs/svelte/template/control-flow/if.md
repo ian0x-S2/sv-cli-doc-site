@@ -1,4 +1,4 @@
-# {#if}
+# `{#if}`
 
 ## summary
 
@@ -7,8 +7,8 @@ Conditionally renders content based on an expression. Supports else if and else 
 ## rules
 
 - wrap any content — elements or text — in an if block
-- add additional branches with {:else if expression}
-- add a fallback with {:else}
+- add additional branches with `{:else if expression}`
+- add a fallback with `{:else}`
 - blocks do not have to wrap elements, they can wrap inline text too
 
 ## examples

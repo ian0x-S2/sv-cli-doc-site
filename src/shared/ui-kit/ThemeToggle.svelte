@@ -16,12 +16,12 @@
 	variant="outline"
 	size="icon"
 	onclick={toggleMode}
-	class="rounded-none border-border/50 bg-muted/20 backdrop-blur-sm"
+	class="size-8 rounded-none border-border/30 bg-muted/10 backdrop-blur-sm hover:bg-muted/30"
 	aria-label="Toggle theme"
 >
 	{#if mode.current === 'light'}
-		<Sun class="size-4" />
+		<Sun class="size-3.5" />
 	{:else}
-		<Moon class="size-4" />
+		<Moon class="size-3.5" />
 	{/if}
 </Button.Root>

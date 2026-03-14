@@ -1,4 +1,4 @@
-# $host
+# `$host`
 
 ## summary
 
@@ -7,8 +7,8 @@ Provides access to the host element when a component is compiled as a custom ele
 ## rules
 
 - only available when the component is compiled as a custom element
-- call $host() to get the host element reference
-- use svelte:options customElement to declare the component as a custom element
+- call `$host()` to get the host element reference
+- use `svelte:options customElement` to declare the component as a custom element
 
 ## examples
 
@@ -49,4 +49,4 @@ Consuming the custom element:
 
 ## pitfalls
 
-- $host() is undefined outside of custom element context
+- `$host()` is undefined outside of custom element context

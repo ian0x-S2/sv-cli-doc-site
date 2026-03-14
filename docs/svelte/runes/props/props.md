@@ -1,4 +1,4 @@
-# $props
+# `$props`
 
 ## summary
 
@@ -6,10 +6,10 @@ Receives props passed from a parent component. Destructuring is the recommended 
 
 ## rules
 
-- use $props() to access all props
+- use `$props()` to access all props
 - destructure to access individual props
 - props update reactively when the parent changes them
-- do not mutate props unless they are $bindable
+- do not mutate props unless they are `$bindable`
 
 ## examples
 
