@@ -38,12 +38,14 @@
 <section class="border-y border-border/20 bg-muted/2 py-20">
 	<div class="container mx-auto px-4">
 		<div class="mb-12 flex items-center gap-4">
-			<span class="font-mono text-[9px] font-medium tracking-widest text-primary uppercase">02 / Documentation</span>
+			<span class="font-mono text-[9px] font-medium tracking-widest text-primary uppercase"
+				>02 / Documentation</span
+			>
 			<div class="h-px flex-1 bg-border/40"></div>
 		</div>
 
 		<div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-			{#each categories as category}
+			{#each categories as category (category.title)}
 				<div class="group border border-border/40 bg-background/50 p-6">
 					<div class="mb-6 flex items-center gap-2">
 						<category.icon class="size-4 text-primary/70" />
@@ -53,13 +55,15 @@
 					</div>
 
 					<ul class="space-y-px">
-						{#each category.topics as topic}
+						{#each category.topics as topic (topic.path)}
 							<li>
 								<a
 									href={topic.path}
 									class="group/link flex items-center justify-between border-b border-border/10 py-3 transition-colors hover:border-primary/30"
 								>
-									<span class="font-mono text-[10px] text-muted-foreground/80 transition-colors group-hover/link:text-foreground">
+									<span
+										class="font-mono text-[10px] text-muted-foreground/80 transition-colors group-hover/link:text-foreground"
+									>
 										{topic.name}
 									</span>
 									<ArrowRight

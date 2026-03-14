@@ -67,31 +67,36 @@
 	];
 </script>
 
-<div class="h-full flex flex-col bg-muted/5 border-r border-border/10">
-	<nav class="space-y-6 px-4 py-8 pb-20 overflow-y-auto">
+<div class="flex h-full flex-col border-r border-border/10 bg-muted/5">
+	<nav class="space-y-6 overflow-y-auto px-4 py-8 pb-20">
 		<div class="mb-6">
-			<a href="/" class="group flex items-center gap-2 font-mono text-[10px] font-bold tracking-tight uppercase hover:text-primary transition-colors">
-				<span class="text-primary/70 group-hover:-translate-x-0.5 transition-transform">←</span> Home
+			<a
+				href="/"
+				class="group flex items-center gap-2 font-mono text-[10px] font-bold tracking-tight uppercase transition-colors hover:text-primary"
+			>
+				<span class="text-primary/70 transition-transform group-hover:-translate-x-0.5">←</span> Home
 			</a>
 		</div>
 
-		{#each sections as section}
+		{#each sections as section (section.title)}
 			<div class="space-y-2">
 				<div class="flex items-center gap-2">
 					<div class="size-1 rounded-full bg-primary/40"></div>
-					<h4 class="font-mono text-[9px] font-bold tracking-widest text-muted-foreground/60 uppercase">
+					<h4
+						class="font-mono text-[9px] font-bold tracking-widest text-muted-foreground/60 uppercase"
+					>
 						{section.title}
 					</h4>
 				</div>
 				<ul class="space-y-0.5">
-					{#each section.items as item}
+					{#each section.items as item (item.href)}
 						<li>
 							<a
 								href={item.href}
-								class="block border-l py-1 pl-4 font-mono text-[10px] transition-all {page.url.pathname ===
-								item.href
-									? 'border-primary text-foreground font-semibold bg-primary/5'
-									: 'border-transparent text-muted-foreground/80 hover:border-border/60 hover:text-foreground hover:bg-muted/10'}"
+								class="block border-l py-1 pl-4 font-mono text-[10px] transition-all {page.url
+									.pathname === item.href
+									? 'border-primary bg-primary/5 font-semibold text-foreground'
+									: 'border-transparent text-muted-foreground/80 hover:border-border/60 hover:bg-muted/10 hover:text-foreground'}"
 							>
 								{item.label}
 							</a>
