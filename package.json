@@ -1,5 +1,6 @@
 {
 	"name": "my-app",
+	"description": "sv-doc: a high-performance CLI tool for navigating local markdown documentation. Built with Bun for instant startup and minimal overhead. Optimized for AI agents (LLMs) with deterministic, machine-readable output.",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",

@@ -2,6 +2,10 @@
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
+`sv-doc` is a high-performance CLI tool for navigating local markdown
+documentation. Built with Bun for instant startup and minimal overhead.
+Optimized for AI agents (LLMs) with deterministic, machine-readable output.
+
 ## Creating a project
 
 If you're seeing this, you've probably already done this step. Congrats!

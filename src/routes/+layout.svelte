@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ModeWatcher } from 'mode-watcher';
-	import './layout.css';
+	import '../app/app.css';
 	import favicon from '$lib/assets/favicon.svg';
 
 	let { children } = $props();

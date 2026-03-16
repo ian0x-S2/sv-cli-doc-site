@@ -2,36 +2,53 @@
 	import { ArrowRight, Terminal } from '@lucide/svelte';
 	import { fade } from 'svelte/transition';
 
-	const sections = [
+	const cliCommands = [
 		{
 			id: '01',
-			title: 'SVELTE_5_RUNES',
-			href: '/docs/svelte/runes/state/state',
-			description: 'Reactivity system: $state, $derived, $effect.'
+			title: 'LIST_MODULES',
+			command: 'sv-doc list',
+			description: 'Enumerate all available documentation modules in the local repository.'
 		},
 		{
 			id: '02',
-			title: 'SVELTEKIT_ROUTING',
-			href: '/docs/sveltekit/routing/routing',
-			description: 'FS-based routing, layouts, and API endpoints.'
+			title: 'MAP_STRUCTURE',
+			command: 'sv-doc outline [dir]',
+			description: 'Full recursive map of concepts with inline heading hierarchy for structural analysis.'
 		},
 		{
 			id: '03',
-			title: 'DATA_LOADING',
-			href: '/docs/sveltekit/load/load',
-			description: 'SSR, form actions, and state management.'
+			title: 'SEARCH_PROTOCOL',
+			command: 'sv-doc search <query> [--paths]',
+			description: 'Deterministic full-text search. Use --paths for agent-optimized file discovery.'
+		},
+		{
+			id: '04',
+			title: 'GET_RAW_DATA',
+			command: 'sv-doc get <path>',
+			description: 'Retrieve the raw, unrendered markdown content of a specific documentation module.'
+		},
+		{
+			id: '05',
+			title: 'SECTION_EXTRACTION',
+			command: 'sv-doc section <path> <heading> [--follow-related]',
+			description: 'Surgical extraction of logic blocks. --follow-related recursively pulls connected concepts.'
+		},
+		{
+			id: '06',
+			title: 'EXTRACT_HEADINGS',
+			command: 'sv-doc headings <path>',
+			description: 'Extract document table of contents without body content for quick conceptual mapping.'
 		}
 	];
 
 	const asciiArt = `
-   _____ __      ________ _   _______ ______ 
-  / ____|\\ \\    / /  ____| | |__   __|  ____|
- | (___   \\ \\  / /| |__  | |    | |  | |__   
-  \\___ \\   \\ \\/ / |  __| | |    | |  |  __|  
-  ____) |   \\  /  | |____| |____| |  | |____ 
- |_____/     \\/   |______|______|_|  |______|
-                                             
-    DOCS_PROTOCOL_V1.0 // AGENT_READY
+   ______ _    __     ____  ____  ______
+  / ____/| |  / /    / __ \\/ __ \\/ ____/
+  \\___ \\ | | / /    / / / / / / / /     
+  ____/ / | |/ /    / /_/ / /_/ / /___   
+ /_____/  |___/    /_____/\\____/\\____/   
+                                                  
+    DOCS_PROTOCOL_V1.0 // SV_DOC_READY
 	`;
 </script>
 
@@ -40,7 +57,7 @@
 	<header class="mb-16 space-y-8">
 		<div class="flex items-center gap-3 mb-4">
 			<div class="size-1.5 rounded-full bg-svelte animate-pulse"></div>
-			<span class="font-mono text-[10px] tracking-[0.2em] text-svelte uppercase font-bold">System Online</span>
+			<span class="font-mono text-[10px] tracking-[0.2em] text-svelte uppercase font-bold">CLI System Online</span>
 		</div>
 		
 		<pre class="font-mono text-[7px] leading-[1.1] text-svelte/80 overflow-x-auto whitespace-pre select-none pointer-events-none md:text-[10px]">
@@ -49,35 +66,94 @@
 
 		<div class="max-w-2xl pt-4">
 			<h1 class="font-mono text-2xl font-bold tracking-tighter uppercase mb-4 text-foreground/90">
-				Documentation_Index
+				SV-DOC_Index
 			</h1>
-			<p class="font-mono text-[11px] leading-relaxed text-muted-foreground/70 uppercase tracking-tight">
-				Dual-format protocol for biological and synthetic entities.
-				UNIX-style modularity. High-density information delivery.
+			<p class="font-mono text-[11px] leading-relaxed text-muted-foreground/70 uppercase tracking-tight mb-8">
+				High-performance markdown navigation. Instant startup via Bun.
+				Optimized for deterministic agent-based retrieval.
 			</p>
+
+			<div class="space-y-8 mb-16">
+				<div class="flex items-center gap-3">
+					<span class="font-mono text-[9px] font-bold tracking-[0.2em] text-foreground/30 uppercase">00_Installation_Protocol</span>
+					<div class="h-px flex-1 bg-border/10"></div>
+				</div>
+				
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					<!-- Bunx Method -->
+					<div class="group space-y-4">
+						<div class="flex items-center gap-2">
+							<span class="size-1.5 bg-svelte rounded-full"></span>
+							<span class="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">Option_01</span>
+						</div>
+						<p class="font-mono text-[10px] leading-relaxed text-foreground/70">
+							You can run <code class="text-svelte bg-svelte/5 px-1 font-bold">sv-doc</code> without installation using <code class="text-svelte">bunx</code>:
+						</p>
+						<div class="bg-muted/5 border border-border/10 p-3 font-mono text-[10px] text-svelte group-hover:bg-muted/10 transition-colors">
+							<span class="opacity-30 mr-2">$</span>bunx sv-doc list
+						</div>
+					</div>
+
+					<!-- Global Method -->
+					<div class="group space-y-4">
+						<div class="flex items-center gap-2">
+							<span class="size-1.5 bg-svelte rounded-full"></span>
+							<span class="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">Option_02</span>
+						</div>
+						<p class="font-mono text-[10px] leading-relaxed text-foreground/70">
+							Alternatively, install and link the binary for global use:
+						</p>
+						<div class="bg-muted/5 border border-border/10 p-3 font-mono text-[10px] text-svelte space-y-1 group-hover:bg-muted/10 transition-colors">
+							<div><span class="opacity-30 mr-2">$</span>bun install</div>
+							<div><span class="opacity-30 mr-2">$</span>bun link</div>
+							<div class="text-muted-foreground/40 mt-2 text-[9px] italic"># Now you can use 'sv-doc' from anywhere</div>
+						</div>
+					</div>
+
+					<!-- Source Method -->
+					<div class="group space-y-4">
+						<div class="flex items-center gap-2">
+							<span class="size-1.5 bg-svelte rounded-full"></span>
+							<span class="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">Option_03</span>
+						</div>
+						<p class="font-mono text-[10px] leading-relaxed text-foreground/70">
+							Or run it directly from the source:
+						</p>
+						<div class="bg-muted/5 border border-border/10 p-3 font-mono text-[10px] text-svelte group-hover:bg-muted/10 transition-colors">
+							<span class="opacity-30 mr-2">$</span>bun ./index.ts &lt;command&gt; [args]
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
 	</header>
 
-	<!-- Main Navigation Grid -->
+	<!-- CLI Protocol Section -->
+	<div class="mb-8 flex items-center gap-3">
+		<div class="h-px flex-1 bg-border/20"></div>
+		<span class="font-mono text-[9px] font-bold tracking-widest text-muted-foreground/40 uppercase">CLI_Usage_Protocol</span>
+		<div class="h-px flex-1 bg-border/20"></div>
+	</div>
+
 	<div class="grid gap-px bg-border/10 border border-border/10 mb-20">
-		{#each sections as section}
-			<a 
-				href={section.href}
-				class="group relative bg-background p-6 hover:bg-svelte/[0.02] transition-colors flex items-center justify-between"
-			>
-				<div class="space-y-2">
+		{#each cliCommands as item}
+			<div class="group relative bg-background p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+				<div class="space-y-3">
 					<div class="flex items-center gap-3">
-						<span class="font-mono text-[9px] text-svelte font-bold tracking-widest">{section.id}</span>
-						<h3 class="font-mono text-sm font-bold tracking-tight text-foreground/80 group-hover:text-svelte transition-colors">
-							{section.title}
+						<span class="font-mono text-[9px] text-svelte font-bold tracking-widest">{item.id}</span>
+						<h3 class="font-mono text-xs font-bold tracking-tight text-foreground/80 uppercase">
+							{item.title}
 						</h3>
 					</div>
-					<p class="font-mono text-[10px] text-muted-foreground/60 uppercase tracking-tighter ml-7">
-						{section.description}
-					</p>
+					<div class="bg-muted/30 border border-border/10 p-2 font-mono text-[10px] text-svelte/90 flex items-center gap-2">
+						<span class="text-muted-foreground/40">$</span>
+						{item.command}
+					</div>
 				</div>
-				<ArrowRight class="size-3.5 text-muted-foreground/30 group-hover:text-svelte group-hover:translate-x-1 transition-all" />
-			</a>
+				<p class="font-mono text-[10px] text-muted-foreground/60 uppercase tracking-tighter max-w-xs md:text-right">
+					{item.description}
+				</p>
+			</div>
 		{/each}
 	</div>
 

@@ -1,5 +1,9 @@
 # AGENTS.md
 
+`sv-doc` is a high-performance CLI tool for navigating local markdown
+documentation. Built with Bun for instant startup and minimal overhead.
+Optimized for AI agents (LLMs) with deterministic, machine-readable output.
+
 # Project context
 
 - The Site documentation system follows a Unix-style philosophy: simple, composable, and readable by both humans and machines.
@@ -112,33 +116,33 @@ Use the documentation if:
 
 ## How to Search Docs
 
-Use fast Unix search tools.
+Use `sv-doc` for high-performance, deterministic search.
 
 Find relevant files:
 
-```
-rg <keyword> docs/
+```bash
+sv-doc search "keyword" --paths
 ```
 
 Example:
 
-```
-rg "state snapshot" docs/
-```
-
-List topic folders:
-
-```
-ls docs/
+```bash
+sv-doc search "state snapshot" --paths
 ```
 
-Read a file:
+Map available topics:
 
-```
-cat docs/<path-to-file>.md
+```bash
+sv-doc outline
 ```
 
-Load **only the relevant files**.
+Retrieve specific sections:
+
+```bash
+sv-doc section svelte/runes/state.md "summary"
+```
+
+Load **only the relevant sections**.
 
 ---
 

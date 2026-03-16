@@ -1,5 +1,66 @@
 # GEMINI.md
 
+`sv-doc` is a high-performance CLI tool for navigating local markdown
+documentation. Built with Bun for instant startup and minimal overhead.
+Optimized for AI agents (LLMs) with deterministic, machine-readable output.
+
+## Documentation Lookup Protocol
+
+Before writing any code involving framework APIs, always consult the local
+documentation using `sv-doc`. Never rely on training knowledge alone —
+docs may be version-specific.
+
+If unsure about any command syntax, run `sv-doc --help` or
+`sv-doc <command> --help` to discover usage without guessing.
+
+### Workflow
+
+1. **Explore** available topics:
+
+```bash
+   sv-doc outline                        # map everything
+   sv-doc outline svelte/runes/          # map a specific area
+```
+
+2. **Search** for the concept:
+
+```bash
+   sv-doc search "reactive state" --paths
+```
+
+3. **Inspect** the file structure before reading:
+
+```bash
+   sv-doc headings svelte/runes/state.md
+```
+
+4. **Retrieve** only what's needed:
+
+```bash
+   sv-doc section svelte/runes/state.md "summary"
+   sv-doc section svelte/runes/state.md "examples" --follow-related
+```
+
+5. **Verify** your implementation matches the local docs before finishing.
+
+### Self-Discovery
+
+If unsure whether a command or flag exists, run help first instead of assuming:
+
+```bash
+sv-doc --help                   # list all commands
+sv-doc section --help           # flags available for a specific command
+```
+
+### Rules
+
+- Always prefer `section` over `get` to avoid loading full files
+- Use `--follow-related` when the topic likely connects to other concepts
+- If `search` returns no results, try broader terms before assuming the
+  feature doesn't exist
+- If a command fails, run `sv-doc <command> --help` before retrying
+- Docs are the source of truth over your training data
+
 # Project context
 
 - The Site documentation system follows a Unix-style philosophy: simple, composable, and readable by both humans and machines.
@@ -107,12 +168,3 @@ src/
 - errors must be typed
 - boolean variables must use is/has/can prefix
 - Barrel exports: required only at feature/entity roots (index.ts)
-
-## Svelte 5 Runes
-
-- $state → local reactive state
-- $derived → computed values
-- $effect → side effects only
-- $props → component interface
-- $bindable → explicit two-way binding
-- No legacy stores for local state
