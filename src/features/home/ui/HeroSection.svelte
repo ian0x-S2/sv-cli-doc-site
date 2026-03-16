@@ -1,7 +1,8 @@
 <script lang="ts">
 	import * as Button from '$lib/components/ui/button';
-	import { ArrowRight, Github, Terminal, Cpu, Database } from '@lucide/svelte';
-	import { ThemeToggle } from '../../../shared/ui-kit';
+	import { ArrowRight, Github  } from '@lucide/svelte';
+	import { ThemeToggle, AsciiLogo } from '../../../shared/ui-kit';
+	import { onMount } from 'svelte';
 
 	const systemMetadata = [
 		{ label: 'OS', value: 'SVELTE_KIT_2.0' },
@@ -10,15 +11,11 @@
 		{ label: 'REGION', value: 'EDGE_GLOBAL' }
 	];
 
-	const asciiHero = `
-   ______ _    __     ____  ____  ______
-  / ____/| |  / /    / __ \\/ __ \\/ ____/
-  \\___ \\ | | / /    / / / / / / / /     
-  ____/ / | |/ /    / /_/ / /_/ / /___   
- /_____/  |___/    /_____/\\____/\\____/   
-                                                  
-    HIGH_PERFORMANCE_CLI // BUN_READY_V1.0
-	`;
+	let currentHour = $state<number | null>(null);
+
+	onMount(() => {
+		currentHour = new Date().getHours();
+	});
 </script>
 
 <div class="fixed top-4 right-4 z-50">
@@ -26,20 +23,18 @@
 </div>
 
 <section
-	class="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden py-20 text-center"
+	class="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden py-20 text-center w-full  "
 >
 	<!-- Micro Grid Background -->
 	<div
-		class="absolute inset-0 -z-10 bg-[radial-gradient(var(--color-border)/0.15_1px,transparent_1px)] bg-[size:2rem_2rem] 
-    [mask-image:radial-gradient(ellipse_at_center,black,transparent_80%)]"
+		class="absolute inset-0 -z-10 bg-[radial-gradient(var(--color-border)/0.15_1px,transparent_1px)] bg-size-[2rem_2rem] 
+    mask-[radial-gradient(ellipse_at_center,black,transparent_80%)]"
 	></div>
 
 	<div class="relative z-10 container mx-auto px-4 max-w-4xl">
 		<!-- System Header -->
 		<div class="mb-10 flex flex-col items-center gap-4">
-			<pre class="font-mono text-[5px] leading-[1.1] text-svelte/70 select-none pointer-events-none md:text-[8px]">
-				{asciiHero}
-			</pre>
+			<AsciiLogo variant="hero" />
 			
 			<div class="flex items-center gap-6 border border-border/10 bg-muted/5 px-4 py-1.5 backdrop-blur-sm">
 				{#each systemMetadata as item (item.label)}
@@ -96,7 +91,7 @@
 		<div class="h-px flex-1 bg-border"></div>
 		<div class="mx-4 flex gap-4 font-mono text-[8px] text-muted-foreground">
 			<span>40.7128° N, 74.0060° W</span>
-			<span>T_UTC_{new Date().getHours()}H</span>
+			<span>T_UTC_{currentHour ?? '--'}H</span>
 		</div>
 		<div class="h-px flex-1 bg-border"></div>
 	</div>

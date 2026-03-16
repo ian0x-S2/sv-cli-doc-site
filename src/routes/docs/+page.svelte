@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { ArrowRight, Terminal } from '@lucide/svelte';
 	import { fade } from 'svelte/transition';
+	import { AsciiLogo } from '../../shared/ui-kit';
 
 	const cliCommands = [
 		{
@@ -40,16 +40,6 @@
 			description: 'Extract document table of contents without body content for quick conceptual mapping.'
 		}
 	];
-
-	const asciiArt = `
-   ______ _    __     ____  ____  ______
-  / ____/| |  / /    / __ \\/ __ \\/ ____/
-  \\___ \\ | | / /    / / / / / / / /     
-  ____/ / | |/ /    / /_/ / /_/ / /___   
- /_____/  |___/    /_____/\\____/\\____/   
-                                                  
-    DOCS_PROTOCOL_V1.0 // SV_DOC_READY
-	`;
 </script>
 
 <div class="w-full max-w-4xl mx-auto py-8 px-4 md:px-6 lg:py-12" in:fade={{ duration: 200 }}>
@@ -60,9 +50,7 @@
 			<span class="font-mono text-[10px] tracking-[0.2em] text-svelte uppercase font-bold">CLI System Online</span>
 		</div>
 		
-		<pre class="font-mono text-[7px] leading-[1.1] text-svelte/80 overflow-x-auto whitespace-pre select-none pointer-events-none md:text-[10px]">
-			{asciiArt}
-		</pre>
+		<AsciiLogo variant="docs" />
 
 		<div class="max-w-2xl pt-4">
 			<h1 class="font-mono text-2xl font-bold tracking-tighter uppercase mb-4 text-foreground/90">
