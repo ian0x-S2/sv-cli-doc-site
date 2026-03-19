@@ -1,46 +1,84 @@
-# sv
+# sv-doc site
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+This repository contains the presentation site for `sv-doc`.
 
-`sv-doc` is a high-performance CLI tool for navigating local markdown
-documentation. Built with Bun for instant startup and minimal overhead.
-Optimized for AI agents (LLMs) with deterministic, machine-readable output.
+`sv-doc` is a deterministic CLI for reading and searching Markdown documentation from the terminal. It is built for fast, scriptable access to a docs tree, especially for AI agents, automation workflows, and teams that want one documentation source for both rendered docs and raw Markdown access.
 
-## Creating a project
+## Core model
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Documentation lives in `docs/` as Markdown.
+- The site renders that content for human readers.
+- The CLI reads the same content as raw Markdown for terminal workflows.
+- Paths passed to `sv-doc` are always relative to the docs root.
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+Example:
 
 ```sh
-# recreate this project
-bun x sv@0.12.5 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" sveltekit-adapter="adapter:auto" --install bun my-app
+sv-doc get svelte/runes/state/state.md
 ```
 
-## Developing
+## Supported CLI usage modes
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### Run from source
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun ./index.ts list
 ```
 
-## Building
-
-To create a production version of your app:
+### Install as a linked CLI
 
 ```sh
-npm run build
+bun install
+bun link
+sv-doc list
 ```
 
-You can preview the production build with `npm run preview`.
+### Build a standalone executable
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+bun run build
+bun run build:all
+```
+
+## Docs resolution order
+
+`sv-doc` resolves documentation in this order:
+
+1. `DOCS_ROOT`
+2. `./docs`
+3. Embedded docs in a standalone build
+
+## Recommended workflow
+
+```sh
+sv-doc search "reactive state" --paths
+sv-doc headings svelte/runes/state/state.md
+sv-doc section svelte/runes/state/state.md "summary"
+sv-doc get svelte/runes/state/state.md
+```
+
+## Site development
+
+Install dependencies:
+
+```sh
+bun install
+```
+
+Start the development server:
+
+```sh
+bun run dev
+```
+
+Build the site:
+
+```sh
+bun run build
+```
+
+Preview the production build:
+
+```sh
+bun run preview
+```

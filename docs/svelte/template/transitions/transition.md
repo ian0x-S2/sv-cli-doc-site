@@ -57,5 +57,3 @@ Transition events:
 ## related
 
 - transition-custom.md
-- transition-events.md
-- svelte-transition.md

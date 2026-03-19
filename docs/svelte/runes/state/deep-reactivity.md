@@ -36,4 +36,4 @@ todos[0].done = true; // does not update `done`
 ## related
 
 - state.md
-- state-snapshot.md
+- snapshot.md

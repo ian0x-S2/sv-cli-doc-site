@@ -25,6 +25,6 @@ Creates reactive state in Svelte. The variable behaves like a normal JavaScript 
 
 ## related
 
-- state-deep-reactivity.md
-- state-passing-values.md
-- state-modules.md
+- deep-reactivity.md
+- passing-state.md
+- module-sharing.md

@@ -33,4 +33,3 @@ With parameters:
 
 - animate-custom.md
 - each.md
-- svelte-animate.md

@@ -28,4 +28,3 @@ One-directional variants of transition:. in: and out: transitions play independe
 ## related
 
 - transition.md
-- svelte-transition.md

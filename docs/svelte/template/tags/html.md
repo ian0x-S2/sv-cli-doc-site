@@ -50,4 +50,3 @@ Styling with :global:
 ## related
 
 - render.md
-- scoped-styles.md

@@ -24,26 +24,26 @@ export const prerender = true;
 
 ```ts
 // +page.js
-export const prerender = 'auto';
+export const prerender = "auto";
 ```
 
 Dynamic route entries:
 
 ```ts
 // src/routes/blog/[slug]/+page.server.js
-import type { EntryGenerator } from './$types';
+import type { EntryGenerator } from "./$types";
 
 export const prerender = true;
 
 export const entries: EntryGenerator = async () => {
-	return [{ slug: 'hello-world' }, { slug: 'another-post' }];
+  return [{ slug: "hello-world" }, { slug: "another-post" }];
 };
 ```
 
 Checking build context:
 
 ```ts
-import { building } from '$app/environment';
+import { building } from "$app/environment";
 // building is true during prerender
 ```
 
@@ -56,3 +56,4 @@ import { building } from '$app/environment';
 
 - page-options.md
 - routing-page.md
+- app-environment.md

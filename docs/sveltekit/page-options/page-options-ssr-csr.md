@@ -32,7 +32,7 @@ export const csr = false;
 Enable CSR only in development (for HMR):
 
 ```ts
-import { dev } from '$app/environment';
+import { dev } from "$app/environment";
 export const csr = dev;
 ```
 
@@ -51,3 +51,4 @@ export const ssr = false;
 ## related
 
 - page-options.md
+- app-environment.md

@@ -35,5 +35,4 @@ With explicit namespace:
 
 ## related
 
-- svelte-component.md
 - bind-this.md
